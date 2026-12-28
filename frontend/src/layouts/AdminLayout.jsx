@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Outlet } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "../components/admin/Sidebar";
 import Header from "../components/admin/Header";
 
@@ -7,6 +7,14 @@ const AdminLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isAddInventoryOpen, setIsAddInventoryOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    setSearchQuery("");
+    setIsAddInventoryOpen(false);
+    setIsSidebarOpen(false);
+  }, [pathname]);
 
   const openSidebar = () => setIsSidebarOpen(true);
   const closeSidebar = () => setIsSidebarOpen(false);
