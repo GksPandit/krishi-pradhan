@@ -1,5 +1,5 @@
 import { ShieldCheck, SquareCheck } from "lucide-react";
-import farmer from "../../../assets/about/Who_We_Are.jpg";
+import farmer from "../../assets/about/Who_We_Are.jpg";
 
 const features = [
   "Empowering smallholder farmers with fair pricing & market access",

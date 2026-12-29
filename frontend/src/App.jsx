@@ -7,6 +7,7 @@ import {
 
 import AdminLayout from "./layouts/AdminLayout";
 import About from "./pages/public/About";
+import Product from "./pages/public/Product";
 
 const App = () => {
   return (
@@ -14,6 +15,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Navigate to="/admin" replace />} />
         <Route path="/about" element={<About />} />
+        <Route path="/products" element={<Product />} />
 
         <Route path="/admin" element={<AdminLayout />}>
           <Route

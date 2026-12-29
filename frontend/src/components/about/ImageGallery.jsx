@@ -1,9 +1,9 @@
-import farmer from "../../../assets/about/gallery/gallery_farmer.png";
-import vegetables from "../../../assets/about/gallery/gallery_vegetables.png";
-import makhana from "../../../assets/about/gallery/gallery_makhana.png";
-import cattle from "../../../assets/about/gallery/gallery_cattle.jpg";
-import honey from "../../../assets/about/gallery/gallery_honey.jpg";
-import grains from "../../../assets/about/gallery/gallery_grains.png";
+import farmer from "../../assets/about/gallery/gallery_farmer.png";
+import vegetables from "../../assets/about/gallery/gallery_vegetables.png";
+import makhana from "../../assets/about/gallery/gallery_makhana.png";
+import cattle from "../../assets/about/gallery/gallery_cattle.jpg";
+import honey from "../../assets/about/gallery/gallery_honey.jpg";
+import grains from "../../assets/about/gallery/gallery_grains.png";
 import SectionHeading from "./SectionHeading";
 
 const photos = [

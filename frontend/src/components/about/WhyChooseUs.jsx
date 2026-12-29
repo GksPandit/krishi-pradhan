@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChartColumn, Leaf, Minus, Network, Plus, ShieldCheck, Truck } from "lucide-react";
-import ploughing from "../../../assets/about/Why_Choose_Us.jpg";
+import ploughing from "../../assets/about/Why_Choose_Us.jpg";
 
 const benefits = [
   {

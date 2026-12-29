@@ -1,4 +1,4 @@
-import field from "../../../assets/about/hero-bg.jpg";
+import field from "../../assets/about/hero-bg.jpg";
 
 const AboutHero = () => (
   <section className="relative isolate grid min-h-[min(70vh,44rem)] place-items-center px-5 pt-24 pb-14 text-center text-white lg:pt-40 lg:pb-20">

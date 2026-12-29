@@ -1,12 +1,12 @@
-import AboutHero from "../../components/public/about/AboutHero";
-import WhoWeAre from "../../components/public/about/WhoWeAre";
-import JourneyTimeline from "../../components/public/about/JourneyTimeline";
-import MissionVision from "../../components/public/about/MissionVision";
-import WhyChooseUs from "../../components/public/about/WhyChooseUs";
-import OurValues from "../../components/public/about/OurValues";
-import CompanySnapshot from "../../components/public/about/CompanySnapshot";
-import ImageGallery from "../../components/public/about/ImageGallery";
-import AboutCTA from "../../components/public/about/AboutCTA";
+import AboutHero from "../../components/about/AboutHero";
+import WhoWeAre from "../../components/about/WhoWeAre";
+import JourneyTimeline from "../../components/about/JourneyTimeline";
+import MissionVision from "../../components/about/MissionVision";
+import WhyChooseUs from "../../components/about/WhyChooseUs";
+import OurValues from "../../components/about/OurValues";
+import CompanySnapshot from "../../components/about/CompanySnapshot";
+import ImageGallery from "../../components/about/ImageGallery";
+import AboutCTA from "../../components/about/AboutCTA";
 
 const About = () => (
   <main className="text-[#11291c] [--mint:#f2ffe9] [--leaf:#387542] [--copy:#465b50]">
