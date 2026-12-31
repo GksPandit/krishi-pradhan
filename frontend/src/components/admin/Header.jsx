@@ -15,7 +15,16 @@ const Header = ({
 }) => {
     const { pathname } = useLocation();
 
+    const isLogisticsPage = pathname === "/admin/logistics";
     const isStockPage = pathname === "/admin/stock-management";
+    const isLicensesPage = pathname === "/admin/licenses";
+    const searchPlaceholder = isStockPage
+        ? "Search inventory..."
+        : isLogisticsPage
+            ? "Search shipments..."
+            : isLicensesPage
+                ? "Search licenses..."
+                : "Search...";
     return (
         <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line bg-panel px-4 lg:px-6">
             {/* Left Section */}
@@ -39,8 +48,8 @@ const Header = ({
 
                     <input
                         type="search"
-                        aria-label="Search inventory and orders"
-                        placeholder="Search inventory, orders..."
+                        aria-label={searchPlaceholder}
+                        placeholder={searchPlaceholder}
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="w-full rounded-md border border-line bg-white/40 py-2 pl-10 pr-3 text-sm outline-none placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary"
@@ -79,10 +88,10 @@ const Header = ({
                     <button
                         type="button"
                         onClick={onAddInventory}
-                        aria-label="Add inventory"
-                        className="flex cursor-pointer items-center justify-center gap-2 rounded-md bg-primary px-3 py-2.5 text-sm font-medium text-white transition-colors hover:bg-sidebar"
+                        className="flex cursor-pointer items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-sidebar"
                     >
                         <Plus size={18} />
+
                         <span className="hidden sm:inline">
                             Add Inventory
                         </span>
