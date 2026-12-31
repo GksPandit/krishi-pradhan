@@ -1,30 +1,21 @@
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate,
-} from "react-router-dom";
+import { lazy, Suspense } from "react";
+import Loader from "./components/common/Loader";
 
-import AdminLayout from "./layouts/AdminLayout";
-import StockManagement from "./pages/management/StockManagement";
-import Logistics from "./pages/management/Logistics";
-import Licenses from "./pages/management/Licenses";
+const AppRoutes = lazy(() => import("./routes/AppRoutes"));
 
-const App = () => {
+function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/admin" replace />} />
-
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<div className="p-6">Dashboard</div>} />
-          <Route path="stock-management" element={<StockManagement />} />
-          <Route path="logistics" element={<Logistics />} />
-          <Route path="licenses" element={<Licenses />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
+    <Suspense
+      fallback={
+        <Loader
+          label="Loading Krishi Pradhan Bharat"
+          className="min-h-screen"
+        />
+      }
+    >
+      <AppRoutes />
+    </Suspense>
   );
-};
+}
 
 export default App;
