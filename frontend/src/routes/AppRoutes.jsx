@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Link, Route, Routes } from "react-router-dom";
+import { Link, Navigate, Route, Routes } from "react-router-dom";
 import PublicLayout from "../layouts/PublicLayout";
 import About from "../pages/public/About";
 import Home from "../pages/public/Home";
@@ -31,17 +31,19 @@ function lazyPage(loader, title) {
 const Contact = lazyPage(() => import("../pages/public/Contact"), "Contact");
 const Supply = lazyPage(() => import("../pages/public/Supply"), "Supply");
 
+// Admin panel is loaded only when an admin address is opened.
+const AdminLayout = lazy(() => import("../layouts/AdminLayout"));
+const Login = lazy(() => import("../pages/admin/Login"));
+const Dashboard = lazy(() => import("../pages/admin/Dashboard"));
+const StockManagement = lazy(() => import("../pages/admin/StockManagement"));
+const Licenses = lazy(() => import("../pages/admin/Licenses"));
+const Logistics = lazy(() => import("../pages/admin/Logistics"));
+const Settings = lazy(() => import("../pages/admin/Settings"));
+
 const adminPlaceholderRoutes = [
-  ["/admin/login", "Admin login"],
-  ["/admin", "Admin dashboard"],
-  ["/admin/products", "Admin products"],
-  ["/admin/stock", "Stock management"],
-  ["/admin/stock-management", "Stock management"],
-  ["/admin/logistics", "Logistics"],
-  ["/admin/licenses", "Licenses"],
-  ["/admin/settings", "Settings"],
-  ["/admin/orders", "Orders"],
-  ["/admin/analytics", "Market analytics"],
+  ["products", "Admin products"],
+  ["orders", "Orders"],
+  ["analytics", "Market analytics"],
 ];
 
 function NotFound() {
@@ -74,13 +76,19 @@ export default function AppRoutes() {
           <Route path="/contact" element={<Contact />} />
         </Route>
 
-        {adminPlaceholderRoutes.map(([path, title]) => (
-          <Route
-            key={path}
-            path={path}
-            element={<RoutePlaceholder title={title} />}
-          />
-        ))}
+        <Route path="/admin/login" element={<Login />} />
+
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="stock" element={<Navigate to="/admin/stock-management" replace />} />
+          <Route path="stock-management" element={<StockManagement />} />
+          <Route path="licenses" element={<Licenses />} />
+          <Route path="logistics" element={<Logistics />} />
+          <Route path="settings" element={<Settings />} />
+          {adminPlaceholderRoutes.map(([path, title]) => (
+            <Route key={path} path={path} element={<RoutePlaceholder title={title} />} />
+          ))}
+        </Route>
 
         <Route path="*" element={<NotFound />} />
       </Routes>

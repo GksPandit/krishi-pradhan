@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
@@ -6,6 +6,9 @@
   --font-sans: "Inter", sans-serif;
   --font-english: "Exo", sans-serif;
   --font-hindi: "Hind", sans-serif;
+  --font-heading: "Manrope", sans-serif;
+  --font-label: "IBM Plex Sans", sans-serif;
+  --font-exo: "Exo", sans-serif;
 
   --color-sidebar: #003c21;
   --color-primary: #065435;
@@ -28,6 +31,20 @@
 @utility scrollbar-thin-custom {
   scrollbar-width: thin;
   scrollbar-color: #bfc9bf transparent;
+}
+
+.admin-theme {
+  --color-sidebar: #003b22;
+  --color-accent: #cdef47;
+  --color-canvas: #fdfbef;
+  --color-panel: #f6f9f3;
+  --color-line: #c3ccc3;
+  --color-ink: #19211c;
+  --color-muted: #47524b;
+
+  & button:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 html {
