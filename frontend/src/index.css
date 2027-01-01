@@ -1,9 +1,14 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Exo:wght@400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
-
 
 @theme {
   --font-sans: "Inter", sans-serif;
+  --font-english: "Exo", sans-serif;
+  --font-hindi: "Hind", sans-serif;
+  --font-heading: "Manrope", sans-serif;
+  --font-label: "IBM Plex Sans", sans-serif;
+  --font-exo: "Exo", sans-serif;
 
   --color-sidebar: #003c21;
   --color-primary: #065435;
@@ -28,6 +33,104 @@
   scrollbar-color: #bfc9bf transparent;
 }
 
+.admin-theme {
+  --color-sidebar: #003b22;
+  --color-accent: #cdef47;
+  --color-canvas: #fdfbef;
+  --color-panel: #f6f9f3;
+  --color-line: #c3ccc3;
+  --color-ink: #19211c;
+  --color-muted: #47524b;
+
+  & button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   @apply font-sans antialiased;
+  min-width: 320px;
+  background-color: #ffffff;
+  color: #17231a;
+}
+
+@keyframes hero-text-enter {
+  from {
+    opacity: 0.72;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text-enter {
+  animation: hero-text-enter 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-text-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(110svh);
+  }
+}
+
+.hero-text-exit {
+  animation: hero-text-exit 450ms cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+
+@keyframes certification-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.certification-track {
+  animation: certification-scroll 8s linear infinite;
+}
+
+.certification-marquee:hover .certification-track {
+  animation-play-state: paused;
+}
+
+.bento-graphic {
+  position: relative;
+}
+
+.bento-supply-copy {
+  position: absolute;
+  top: 88%;
+  left: 3.3%;
+  width: 35%;
+  margin: 0;
+  padding: 0.25% 0;
+  background: #f4be44;
+  color: #455a64;
+  font-family: "Exo", sans-serif;
+  font-size: clamp(6px, 1.12vw, 16px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text-enter,
+  .hero-text-exit,
+  .certification-track {
+    animation: none;
+  }
 }
